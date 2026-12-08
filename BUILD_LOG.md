@@ -17,8 +17,9 @@ Satu kalimat vivid (173 karakter): toast blok mi kering di wajan kering sampai t
 - 07:08 WIB: repo https://github.com/epanpai/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8 dibuat (PUBLIC, created 2026-12-08T00:08:13Z — setelah buka 00:00Z), commit 4cb099e01157388f9cf56e1706604bb3b0f4cd8b, push ke main. About: homepage make.fun + topik makefun. Grep repo: tidak ada keypair/token/API key (hanya path keypair di BUILD_LOG, seperti pola #293).
 - 07:10 WIB: bundle --dry-run: run record lengkap (prompt scheduled, system prompt uploaded, instructions collected, MCP none, gaps none); 2 sesi Muse ditemukan (parent + builder). Satu-satunya peringatan: 0 usage rows (baru ditulis saat run builder selesai).
 - 07:11 WIB: bundle v1 (u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8-transcripts-v1.tar.gz, 186.395 byte, sha256 913f05e087157855553cb4cb9c51ea43deeb593c7735d049b9183924f1e5c70e): 2 sesi (parent 19 turn, builder 37 turn), AGENTS.md + system prompt, run record lengkap. Peringatan sama: 0 usage rows.
-- 07:1x WIB: kit check v1: ... (isi setelah run)
-- 07:1x WIB: kuota: acceptingSubmissions true (detail API); can_submit tidak ada di detail JSON publik — diverifikasi via check/submit. Entry gratis (entryFeesUsd 0.00), escrow terdanai, deadline 9 Des 07:00 WIB, blind round 1 cutoff 8 Des 15:00 WIB.
+- 07:12 WIB: kit check v1 (repo @3991a3a, bundle v1): 13 PASSED, 1 FAILED, 5 skipped, 5 dicek saat submit. Lolos: competition_open, snapshot, license_osi, entrypoint, transcripts_present, transcripts_recorded, thinking_wellformed, thinking_in_window, thinking_reproduces (87,3%, main.py 56 authored lines), thinking_turns (46), thinking_revised, transcripts_run_record, thinking_own_work. Satu-satunya FAIL: thinking_priced — 0 usage rows (baru ditulis saat run builder selesai; parent yang attach).
+- 07:13 WIB: kuota: max_per_day 5, tier high_risk 6; aturan blind round menjamin 1 entry per round walau cap harian tercapai. Hari ini (8 Des UTC) belum ada submit dari akun ini (#293 masuk 7 Des 16:19 UTC). acceptingSubmissions true. Entry gratis, escrow terdanai, deadline 9 Des 07:00 WIB, blind round 1 cutoff 8 Des 15:00 WIB.
+- 07:14 WIB: About repo dilengkapi per requirements repo_about: deskripsi + 4 topik (makefun, ai-agents, bounties, growth). BUILD_LOG final, commit FINAL-SHA, push.
 
 ## TINDAK LANJUT (koordinator, setelah run ini selesai — pola best-soccer-game-20261207-1600)
 Builder (subagent) TIDAK bisa submit sendiri: usage rows Muse baru ditulis saat run ini selesai (kit bundle --help bagian --muse-usage + check thinking_priced).
@@ -28,6 +29,6 @@ Builder (subagent) TIDAK bisa submit sendiri: usage rows Muse baru ditulis saat 
 (2) Bundle ulang dengan flag SAMA seperti v1 + --muse-usage <file> -> ...-transcripts-v2.tar.gz (jalankan dari agen top-level agar sesi parent ikut terbawa).
 (3) Check ulang sampai lolos.
 (4) Submit (keypair ~/workspace/makefun/makefun-keypair.json):
-  cd <kit dir> && node cli/makefun.mjs submit --competition u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8 --repo-url https://github.com/epanpai/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8 --commit <sha> --title "Toast the Noodle Block" --bundle <transcripts-v2.tar.gz> --keypair ~/workspace/makefun/makefun-keypair.json
+  cd <kit dir> && node cli/makefun.mjs submit --competition u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8 --repo-url https://github.com/epanpai/u-bryanphan-one-packet-one-genius-upgrade-81ecf7d8 --commit FINAL-SHA --title "Toast the Noodle Block" --bundle <transcripts-v2.tar.gz> --keypair ~/workspace/makefun/makefun-keypair.json
   Simpan receipt di ~/workspace/makefun/submit/receipt-<submission-id>.json (mode 600). Blind round 1 cutoff 8 Des 15:00 WIB — submit SEBELUM itu.
   JANGAN bayar entry fee bila muncul 402 — entry ini gratis; berhenti dan laporkan.
